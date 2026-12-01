@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { createGiftCardCheckout } from "../src/mindbody-checkout.ts";
 import { GIFT_CARD_OPTIONS, isGiftCardFrame } from "../src/gift-card-options.ts";
@@ -334,15 +333,8 @@ test("disposing cancels work and ignores late events and clicks", () => {
   assert.equal(f.get("mindbody-checkout-host").dataset.state, "loading");
 });
 
-test("published package links match verified campaign configuration", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  const hrefs = [...html.matchAll(/class="gift-card-option"[^>]*href="([^"]+)"/g)].map(
-    (m) => m[1]
-  );
-  assert.deepEqual(
-    hrefs,
-    GIFT_CARD_OPTIONS.map((option) => option.url)
-  );
+test("archived campaign options retain verified identifiers and prices", () => {
+  assert.ok(GIFT_CARD_OPTIONS.every((option) => isGiftCardFrame(option.url)));
   assert.deepEqual(
     GIFT_CARD_OPTIONS.map(({ value, price }) => [value, price]),
     [
@@ -351,5 +343,4 @@ test("published package links match verified campaign configuration", async () =
       [500, 250]
     ]
   );
-  assert.equal(html.includes('data-widget-type="Pricing"'), false);
 });

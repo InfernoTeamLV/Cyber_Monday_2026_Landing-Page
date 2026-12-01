@@ -1,88 +1,70 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import { bindGiftCardButton } from "../src/gift-card-trigger.ts";
 
-function fixture(load) {
-  const listeners = new Map();
-  const attributes = new Map();
-  const navigations = [];
-  const trigger = {
-    href: "https://go.mindbodyonline.com/book/widgets/pricing/view/c5732322c8/pricing",
-    setAttribute: (key, value) => attributes.set(key, value),
-    removeAttribute: (key) => attributes.delete(key),
-    addEventListener: (type, fn) => listeners.set(type, fn)
+function fixture() {
+  let opens = 0;
+  const button = () => {
+    const listeners = new Map();
+    return {
+      addEventListener: (type, fn) => listeners.set(type, fn),
+      click: () => listeners.get("click")()
+    };
   };
-  const root = { querySelector: () => trigger };
-  bindGiftCardButton(root, load, (url) => navigations.push(url));
-  return {
-    trigger,
-    attributes,
-    navigations,
-    click: (extra = {}) =>
-      listeners.get("click")({ button: 0, preventDefault() {}, ...extra })
+  const triggers = [button(), button(), button(), button()];
+  const close = button();
+  const notice = {
+    open: false,
+    showModal() {
+      this.open = true;
+      opens++;
+    },
+    close() {
+      this.open = false;
+    }
   };
+  bindGiftCardButton({
+    querySelector: (selector) => (selector === "#sale-ended" ? notice : close),
+    querySelectorAll: () => triggers
+  });
+  return { triggers, close, notice, opens: () => opens };
 }
 
-test("checkout code is lazy and its controller is reused after reopening", async () => {
-  let loads = 0,
-    opens = 0;
-  const f = fixture(async () => {
-    loads++;
-    return { createGiftCardCheckout: () => ({ open: () => opens++ }) };
-  });
-  assert.equal(loads, 0);
-  await f.click();
-  await f.click();
-  assert.equal(loads, 1);
-  assert.equal(opens, 2);
-  assert.equal(f.navigations.length, 0);
-  assert.equal(f.attributes.has("aria-busy"), false);
-});
-
-test("duplicate clicks during a chunk load open only one checkout", async () => {
-  let finish,
-    opens = 0,
-    loads = 0;
-  const f = fixture(() => {
-    loads++;
-    return new Promise((resolve) => {
-      finish = resolve;
-    });
-  });
-  const first = f.click();
-  await f.click();
-  finish({ createGiftCardCheckout: () => ({ open: () => opens++ }) });
-  await first;
-  assert.equal(loads, 1);
-  assert.equal(opens, 1);
-});
-
-test("modified clicks preserve native hosted checkout navigation", async () => {
-  const f = fixture(() => assert.fail("must not load a chunk"));
-  for (const modifier of [
-    { ctrlKey: true },
-    { metaKey: true },
-    { shiftKey: true },
-    { altKey: true },
-    { button: 1 }
-  ])
-    await f.click({
-      ...modifier,
-      preventDefault: () => assert.fail("must not prevent native navigation")
-    });
-  assert.deepEqual(f.navigations, []);
-});
-
-test("a failed chunk or missing checkout markup opens the verified hosted destination", async () => {
-  for (const load of [
-    async () => {
-      throw new Error("network");
-    },
-    async () => ({ createGiftCardCheckout: () => null })
-  ]) {
-    const f = fixture(load);
-    await f.click();
-    assert.deepEqual(f.navigations, [f.trigger.href]);
-    assert.equal(f.attributes.has("aria-busy"), false);
+test("every purchase control opens the ended-sale notice and can be closed", () => {
+  const f = fixture();
+  for (const trigger of f.triggers) {
+    trigger.click();
+    assert.equal(f.notice.open, true);
+    f.close.click();
+    assert.equal(f.notice.open, false);
   }
+  assert.equal(f.opens(), f.triggers.length);
+});
+
+test("repeated activation does not reopen an already open modal", () => {
+  const f = fixture();
+  f.triggers[0].click();
+  f.triggers[0].click();
+  assert.equal(f.opens(), 1);
+});
+
+test("missing notice fails closed without attaching purchase behavior", () => {
+  bindGiftCardButton({
+    querySelector: () => null,
+    querySelectorAll: () => assert.fail("No purchase handlers should be attached")
+  });
+});
+
+test("the closed page exposes no vendor purchase paths, even without JavaScript", async () => {
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /mindbodyonline|<iframe|50% off|gift-card-option/);
+  assert.match(html, /data-purchase/);
+  assert.match(html, /This sale is no longer active\./);
+  assert.match(html, /<dialog/);
+  const trigger = await readFile(
+    new URL("../src/gift-card-trigger.ts", import.meta.url),
+    "utf8"
+  );
+  assert.doesNotMatch(trigger, /import\(|location\.|https:\/\/|createGiftCardCheckout/);
 });

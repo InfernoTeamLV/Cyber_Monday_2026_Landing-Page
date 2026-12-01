@@ -1,5 +1,15 @@
 # Inferno Cyber Monday engineering guidance
 
+## Current campaign status — November 30, 2026
+
+The user ended the sale. The closed page must display “This sale is no longer
+active.” Purchase controls open the local, keyboard-accessible sale-ended dialog.
+Do not render package links, discounted-price claims, hosted purchase fallbacks or
+checkout frames. The entry module must not import the archived checkout module.
+Keep the ended-sale copy in HTML so it remains clear without JavaScript. Preserve
+the artwork and homepage link. Earlier active-sale integration requirements below
+are historical; these closed-sale requirements take precedence.
+
 This is an independent Cyber Monday project. Keep its source, repository,
 configuration and deployment separate from TNT, Planksgiving and The Blackout.
 

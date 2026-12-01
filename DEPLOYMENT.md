@@ -1,5 +1,24 @@
 # Production release
 
+## Current deployment target and sale status — November 30, 2026
+
+The sale is closed. Deploy the current main branch; do not publish the November 25
+active-sale archive described below. The ended-sale build is 67,301 bytes total
+with 927 bytes of first-party JavaScript and no checkout chunk.
+
+- Live site: https://infernocybermonday2026.netlify.app
+- Netlify project: infernocybermonday2026
+- Site ID: 2ace5097-b25c-4752-9e14-6424f2cadbc3
+- Team: monica-hd9w0m0
+- Git source: InfernoTeamLV/Cyber_Monday_2026_Landing-Page, branch main
+- Build: npm run check; publish directory: dist
+
+These settings were confirmed from the existing site's build configuration. A push
+to main triggers its normal deployment. Verify that the published commit matches
+the closure commit and that the live button opens only the sale-ended notice.
+The November 25 preparation and payment-review notes below are historical. Do
+not restore the active-sale UI as part of recovery; fix forward with a closed page.
+
 Prepared November 25, 2026 (America/Los_Angeles). This independent campaign has
 not been published as a live website. No Netlify site or custom domain has been
 created or linked. Hosting ownership is awaiting the user's selection; the

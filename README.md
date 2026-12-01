@@ -1,5 +1,19 @@
 # The Gift of Inferno — Cyber Monday
 
+## Sale ended — November 30, 2026
+
+The campaign is closed at the user's request. The purchase button says “Sale no
+longer active” and opens a native dialog reading “This sale is no longer active.”
+The X and Escape close it and restore focus. The sale-ended state is also readable
+without JavaScript. Discount claims, package links, hosted checkout fallback and
+iframe markup are removed from the page. The checkout implementation remains in
+source history/modules for reference but is not imported or shipped in this build.
+
+Production is [infernocybermonday2026.netlify.app](https://infernocybermonday2026.netlify.app),
+connected to this repository's main branch. This closes purchase paths on the
+landing page; it does not change vendor-side Mindbody configuration. The active-sale
+flow and November 25 release notes below are historical, not current sale behavior.
+
 Independent campaign page with a checked production package. TNT, Planksgiving and Blackout are separate
 projects. The page uses semantic HTML, CSS Grid, a local licensed Barlow Condensed
 font, an optimized official Inferno seal and small TypeScript modules. There is

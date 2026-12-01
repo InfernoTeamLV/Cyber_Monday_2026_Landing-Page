@@ -8,7 +8,7 @@
     <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
-      content="The gift of Inferno. Explore the Inferno Hot Pilates Cyber Monday gift card."
+      content="The Inferno Hot Pilates Cyber Monday sale has ended. This sale is no longer active."
     />
     <title>The Gift of Inferno · Cyber Monday</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -143,102 +143,37 @@
         <section class="offer" id="offer" aria-labelledby="offer-title" tabindex="-1">
           <div id="gift-card-offer">
             <h1 id="offer-title">The gift of <span>Inferno.</span></h1>
-            <p class="offer__description">
-              All gift cards are <strong>50% off.</strong>
-            </p>
-            <a
+            <p class="offer__description">The Cyber Monday sale has ended.</p>
+            <button
               class="gift-button"
-              href="https://go.mindbodyonline.com/book/widgets/pricing/view/c5732322c8/pricing"
+              type="button"
+              data-purchase
+              aria-haspopup="dialog"
+              aria-controls="sale-ended"
               aria-describedby="offer-terms"
             >
-              <span>Get the gift card</span>
-              <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
-                <path d="M3 12h18M14 5l7 7-7 7" />
-              </svg>
-            </a>
-            <p class="offer__terms" id="offer-terms">
-              Monday 11/30 only. No exclusions.
-            </p>
+              <span>Sale no longer active</span>
+            </button>
+            <p class="offer__terms" id="offer-terms">This sale is no longer active.</p>
           </div>
-          <div class="checkout-panel" id="gift-card-checkout" hidden>
+          <dialog
+            class="sale-notice"
+            id="sale-ended"
+            aria-labelledby="sale-ended-title"
+          >
             <button
               class="checkout-back"
-              id="checkout-back"
+              id="sale-ended-close"
               type="button"
-              aria-label="Close gift cards"
-              title="Close gift cards"
+              aria-label="Close sale notice"
+              autofocus
             >
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                 <path d="m6 6 12 12M18 6 6 18" />
               </svg>
             </button>
-            <h1 class="sr-only" id="checkout-title">Gift cards</h1>
-            <p
-              class="checkout-panel__status"
-              id="checkout-status"
-              role="status"
-              hidden
-            ></p>
-            <div class="checkout-options" id="checkout-options">
-              <h2>Choose your gift card</h2>
-              <p>All gift cards are <strong>50% off.</strong></p>
-              <ul class="gift-card-options">
-                <li>
-                  <a
-                    class="gift-card-option"
-                    href="https://go.mindbodyonline.com/book/app/pricing/bus_11AXjPEx2ki2C6Zu1/po_11AXjPEx2ki2BzdaX"
-                    ><span>Gift Card <strong>$100</strong></span
-                    ><span class="gift-card-option__price"
-                      ><s>$100</s> <strong>$50</strong></span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="gift-card-option"
-                    href="https://go.mindbodyonline.com/book/app/pricing/bus_11AXjPEx2ki2C6Zu1/po_11AXjPEx2ki2BzdbY"
-                    ><span>Gift Card <strong>$250</strong></span
-                    ><span class="gift-card-option__price"
-                      ><s>$250</s> <strong>$125</strong></span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a
-                    class="gift-card-option"
-                    href="https://go.mindbodyonline.com/book/app/pricing/bus_11AXjPEx2ki2C6Zu1/po_11AXjPEx2ki2BzdcZ"
-                    ><span>Gift Card <strong>$500</strong></span
-                    ><span class="gift-card-option__price"
-                      ><s>$500</s> <strong>$250</strong></span
-                    ></a
-                  >
-                </li>
-              </ul>
-              <button class="checkout-resume" id="checkout-resume" type="button" hidden>
-                Return to checkout
-              </button>
-            </div>
-            <div class="checkout-host" id="mindbody-checkout-host" hidden></div>
-            <div class="checkout-skeleton" aria-hidden="true">
-              <div class="checkout-skeleton__content">
-                <span class="checkout-skeleton__label"></span>
-                <span class="checkout-skeleton__heading"></span>
-                <span class="checkout-skeleton__description"></span>
-                <span class="checkout-skeleton__filter"></span>
-                <div class="checkout-skeleton__card"><span></span><span></span></div>
-                <div class="checkout-skeleton__card"><span></span><span></span></div>
-                <div class="checkout-skeleton__card"><span></span><span></span></div>
-              </div>
-            </div>
-            <div class="checkout-recovery" id="checkout-recovery" hidden>
-              <button id="checkout-retry" type="button">Try again</button>
-              <a
-                id="checkout-hosted"
-                href="https://go.mindbodyonline.com/book/widgets/pricing/view/c5732322c8/pricing"
-                >Open in Mindbody <span aria-hidden="true">↗</span></a
-              >
-            </div>
-          </div>
+            <h2 id="sale-ended-title">This sale is no longer active.</h2>
+          </dialog>
         </section>
       </main>
     </div>

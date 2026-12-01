@@ -1,5 +1,25 @@
 # Cyber Monday development verification
 
+## Sale-closure verification — November 30, 2026
+
+All 25 tests, formatting, TypeScript, Vite production build, asset allowlist and
+size budgets passed. Regression coverage verifies that every purchase control
+opens the ended-sale notice, repeated activation is safe, missing dialog markup
+fails closed, and HTML exposes no vendor purchase URLs or iframe. The published
+entry module no longer imports checkout or navigates to a hosted purchase page.
+
+The built page was checked at 320 x 568, 768 x 1024 and the default desktop view.
+At phone/tablet widths there was no horizontal overflow. Clicking or pressing
+Enter opened “This sale is no longer active.” The 44px X and Escape closed the
+native modal and focus returned to the trigger. Background controls were excluded
+from the modal accessibility tree. No vendor links or iframe existed in the page.
+
+Public output is 67,301 bytes with 927 bytes of initial/total JavaScript. The old
+checkout chunk is absent. No dependencies changed; the earlier vulnerability and
+axe reports below are historical and were not rerun for this closure. Physical
+devices and screen-reader software were not exercised. The earlier active-sale
+verification and archives below do not describe the current closed page.
+
 Checked November 25, 2026. Independent local project. Neighboring TNT,
 Planksgiving and Blackout applications are outside this change. Nothing was deployed.
 
